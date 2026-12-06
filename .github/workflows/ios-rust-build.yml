@@ -23,7 +23,7 @@ jobs:
       - run: brew install xcodegen
       - run: xcodegen generate --spec ../ios-app/project.yml
         working-directory: ios-app
-      - run: xcodebuild -project TeachingFeeling.xcodeproj -scheme TeachingFeeling -sdk iphoneos -configuration Release -archivePath build/TeachingFeeling.xcarchive archive CODE_SIGNING_ALLOWED=NO
+      - run: xcodebuild -project TeachingFeeling.xcodeproj -scheme TeachingFeeling -destination "generic/platform=iOS" -sdk iphoneos -configuration Release -archivePath build/TeachingFeeling.xcarchive archive CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO
         working-directory: ios-app
       - uses: actions/upload-artifact@v4
         with:
