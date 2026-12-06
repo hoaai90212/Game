@@ -2,12 +2,12 @@ name: TeachingFeeling
 options:
   bundleIdPrefix: com.teachingfeeling
   deploymentTarget:
-    iOS: "13.0"
+    iOS: "16.0"
 targets:
   TeachingFeeling:
     type: application
     platform: iOS
-    deploymentTarget: "13.0"
+    deploymentTarget: "16.0"
     sources:
       - path: TeachingFeeling
     settings:
