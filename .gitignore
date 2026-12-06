@@ -1,0 +1,15 @@
+rust-port/target/
+TeachingFeeling.exe
+TeachingFeeling.app/
+nw.pak
+icudtl.dat
+*.dll
+*.sav
+data/video/
+data/bgimage/
+data/fgimage/
+data/image/
+data/sound/
+locales/
+Omake/
+save của ichibikun/

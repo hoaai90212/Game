@@ -1,0 +1,31 @@
+name: Rust iOS build
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "rust-port/**"
+
+jobs:
+  build-ios-arm64:
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: rust-port
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios
+      - run: cargo build --release --target aarch64-apple-ios --lib
+      - run: brew install xcodegen
+      - run: xcodegen generate --spec ../ios-app/project.yml
+        working-directory: ios-app
+      - run: xcodebuild -project TeachingFeeling.xcodeproj -scheme TeachingFeeling -sdk iphoneos -configuration Release -archivePath build/TeachingFeeling.xcarchive archive CODE_SIGNING_ALLOWED=NO
+        working-directory: ios-app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: teaching-feeling-rust-ios-arm64
+          path: |
+            rust-port/target/aarch64-apple-ios/release/libteaching_feeling_rust_port.a
+            ios-app/build/TeachingFeeling.xcarchive
