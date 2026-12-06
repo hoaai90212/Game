@@ -34,6 +34,14 @@ jobs:
         with:
           name: ios-build-log
           path: ios-app/build.log
+      - run: |
+          tail -n 80 ios-app/build.log | while IFS= read -r line; do
+            safe=${line//'%'/'%25'}
+            safe=${safe//$'\r'/'%0D'}
+            safe=${safe//$'\n'/'%0A'}
+            echo "::error::$safe"
+          done
+        if: always()
       - run: exit 1
         if: always() && steps.xcodebuild.outcome == 'failure'
       - uses: actions/upload-artifact@v4
