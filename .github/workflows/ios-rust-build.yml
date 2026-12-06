@@ -23,8 +23,19 @@ jobs:
       - run: brew install xcodegen
       - run: xcodegen generate --spec ../ios-app/project.yml
         working-directory: ios-app
-      - run: xcodebuild -project TeachingFeeling.xcodeproj -scheme TeachingFeeling -destination "generic/platform=iOS" -sdk iphoneos -configuration Release -archivePath build/TeachingFeeling.xcarchive archive CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO
+      - run: |
+          set +e
+          xcodebuild -project TeachingFeeling.xcodeproj -scheme TeachingFeeling -destination "generic/platform=iOS" -sdk iphoneos -configuration Release -archivePath build/TeachingFeeling.xcarchive archive CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO > build.log 2>&1
+          echo $? > build.exit
+        id: xcodebuild
         working-directory: ios-app
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios-build-log
+          path: ios-app/build.log
+      - run: exit 1
+        if: always() && steps.xcodebuild.outcome == 'failure'
       - uses: actions/upload-artifact@v4
         with:
           name: teaching-feeling-rust-ios-arm64
