@@ -5,6 +5,8 @@ on:
   push:
     paths:
       - "rust-port/**"
+      - "ios-app/**"
+      - ".github/workflows/ios-rust-build.yml"
 
 jobs:
   build-ios-arm64:
